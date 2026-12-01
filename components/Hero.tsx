@@ -4,7 +4,7 @@ import { site } from "./site"
 const facts: { label: string; value: ReactNode }[] = [
   { label: "Based in", value: "Berlin, Germany" },
   { label: "Work permit", value: <>Permanent (<span lang="de">Niederlassungserlaubnis</span>)</> },
-  { label: "Languages", value: "English (native), German (B2)" },
+  { label: "Languages", value: "English (fluent), German (B2)" },
   { label: "Experience", value: "Cloud and DevOps roles since 2021, after a 2.5-year apprenticeship" },
   { label: "Looking for", value: "Cloud, DevOps, Platform and SRE roles in Berlin, the EU or remote" },
 ]
