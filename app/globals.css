@@ -32,7 +32,9 @@
     --text: light-dark(#3a434d, #b4bac2);
     --text-strong: light-dark(#14181c, #f1f3f5);
     --text-3: light-dark(#5a6571, #8b939d);
-    --heading: var(--accent);
+    /* Headings carry the text colour, not the accent: the accent is reserved for links, buttons and
+       small labels, so a blue word on the page always means "you can act on this". */
+    --heading: var(--text-strong);
     --ok: light-dark(#0f6b3a, #6ee7a8);
     --warn: light-dark(#8a4b00, #f5b84a);
     --accent: light-dark(#1d4f91, #8dbbf0);
@@ -129,10 +131,14 @@
     .nav-menu { display: inline-flex; }
     .nav-links {
       display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
-      flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px var(--gutter) 24px;
+      flex-direction: column; align-items: stretch; gap: 2px; padding: 10px var(--gutter) 18px;
       background: var(--bg); border-bottom: 1px solid var(--border);
     }
     .nav-links.open { display: flex; }
+    /* Full-width rows keep every touch target at 44px once the menu is open. */
+    .nav-links > a:not(.btn) { display: flex; align-items: center; min-height: 44px; }
+    .nav-links .btn { min-height: 44px; margin-block: 6px; }
+    .nav-links .theme-toggle { align-self: flex-start; margin-top: 4px; }
   }
   @media (max-width: 760px) {
     .steps { grid-template-columns: 1fr; gap: 8px; }
@@ -167,15 +173,18 @@
   }
   .nav-links > a:not(.btn):hover { color: var(--text-strong); }
   .nav-links > a[aria-current="location"] { color: var(--text-strong); text-decoration-color: var(--accent); }
+  /* The theme button is always visible; the menu button gets its display from the layout layer,
+     where it is hidden above the mobile breakpoint. */
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .theme-toggle, .nav-menu {
-    min-height: 38px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius);
-    color: var(--text); font-size: 0.85rem; align-items: center;
+    min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius);
+    color: var(--text); font-size: 0.85rem;
     transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
   }
   .theme-toggle:hover, .nav-menu:hover { color: var(--text-strong); border-color: var(--text-strong); background: var(--surface); }
 
   /* ---- Hero ---- */
-  .hero-name { margin-bottom: 16px; color: var(--text-3); font-size: 0.95rem; }
+  .hero-name { margin-bottom: 18px; color: var(--accent); font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.01em; }
   .hero h1 { font-size: clamp(2.1rem, 1.45rem + 2.8vw, 3.35rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; max-width: 18ch; }
   .hero-copy { margin: 24px 0 30px; max-width: 60ch; }
   .hero-copy p + p { margin-top: 14px; }
@@ -186,6 +195,11 @@
   .facts > div:last-child { border-bottom: 1px solid var(--border); }
   .facts dt { color: var(--text-3); font-size: 0.9rem; }
   .facts dd { color: var(--text-strong); font-size: 0.97rem; }
+  /* On a phone the two-column table squeezes the values into a narrow ribbon; stack the label. */
+  @media (max-width: 600px) {
+    .facts > div { grid-template-columns: 1fr; gap: 2px; padding-block: 11px; }
+    .facts dt { font-size: 0.8rem; letter-spacing: 0.02em; }
+  }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 
   /* ---- Start here: three links into the projects, set off by one rule ---- */
@@ -212,7 +226,10 @@
   .project-text > p { margin-top: 0; }
   .project-text > p.project-lead { margin-top: 12px; }
   .project-text > p:last-child, .project-text > p + p { margin-top: 14px; }
-  .stack { color: var(--text-3); font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.7; }
+  .stack { margin-top: 10px; color: var(--text-3); font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.7; }
+  /* Each project ends with one row of actions instead of a stack of separate paragraphs. */
+  .project-text > p.project-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; }
+  .project-links .text-link { display: inline-flex; align-items: center; min-height: 44px; }
 
   .project-figure { overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); }
   .project-figure a { display: block; cursor: zoom-in; }
@@ -296,33 +313,13 @@
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Motion. The only moving piece is the project figures: a slow float and a tilt that follows the
-   pointer. Both use transform, translate, rotate or scale only, so they run on the compositor and
-   cannot shift layout. All of it is skipped for reduced-motion users.
+   Motion. There is no looping animation: the diagrams sit still while you read them, and the only
+   response is a border change on hover and focus, which cannot shift layout. Visitors who ask for
+   reduced motion get no transition at all.
    --------------------------------------------------------------------------------------------- */
 @layer motion {
-  .float { position: relative; perspective: 1200px; }
-
-  .project-figure {
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform 0.7s var(--ease), scale 0.3s var(--ease), border-color 0.3s ease;
-  }
+  .project-figure { transition: border-color 0.2s var(--ease); }
   .project-figure:hover { border-color: var(--accent); }
-
-  @keyframes figure-float {
-    0%, 100% { translate: 0 0; rotate: 0deg; }
-    30% { translate: var(--float-drift, 2px) calc(var(--float-rise, 6px) * -0.8); rotate: var(--float-sway, 0.3deg); }
-    65% { translate: calc(var(--float-drift, 2px) * -0.7) calc(var(--float-rise, 6px) * -1); rotate: calc(var(--float-sway, 0.3deg) * -0.6); }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    /* Only figures that are on screen animate; will-change is applied to those alone. */
-    .float[data-active="true"] .project-figure {
-      animation: figure-float var(--float-dur, 8s) ease-in-out var(--float-delay, 0s) infinite;
-      will-change: translate, rotate, transform;
-    }
-    .float[data-hover="true"] .project-figure { transition-duration: 0.14s, 0.3s, 0.3s; scale: 1.012; }
-  }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -342,5 +339,9 @@
     .project, .role { break-inside: avoid; }
     .project-visuals { position: static; }
     a { text-decoration: none; }
+    /* The filled buttons would print as solid black blocks, so they become outlined links. */
+    .btn, .btn-quiet { background: none; border-color: #000; color: #000; }
+    .project-figure figcaption { color: #444; }
+    .build-status img { display: none; }
   }
 }

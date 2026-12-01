@@ -27,7 +27,7 @@ export default function Pipeline() {
           workflow runs on every push to main and on every pull request.
         </p>
 
-        <ol className="steps">
+        <ol className="steps" role="list">
           {steps.map((step) => (
             <li key={step.name}>
               <h3>{step.name}</h3>
@@ -58,7 +58,16 @@ export default function Pipeline() {
           </div>
         </dl>
         <div className="build-status">
-          <img src={build.badge} alt="Status of the latest CI run" width={96} height={20} decoding="async" />
+          {/* Only third-party request on the page: GitHub's own CI badge, so it is scoped in the CSP. */}
+          <img
+            src={build.badge}
+            alt="Status of the latest CI run"
+            width={96}
+            height={20}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+          />
         </div>
 
         <p className="link-row">

@@ -7,9 +7,9 @@ import { site } from "../components/site"
 // Fonts are downloaded at build time and served from this site, so the CSP needs no third-party font hosts.
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" })
 const serif = Source_Serif_4({ subsets: ["latin"], weight: ["600", "700"], display: "swap", variable: "--font-serif" })
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--font-plex-mono" })
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400"], display: "swap", variable: "--font-plex-mono" })
 
-const pageTitle = `${site.name} | ${site.title}`
+const pageTitle = `${site.name} | Cloud & DevOps Engineer in Berlin`
 const description =
   "Cloud & DevOps engineer in Berlin. I make AWS environments reproducible with Terraform and GitHub Actions, and most of my projects have public source that says what I have and have not tested."
 

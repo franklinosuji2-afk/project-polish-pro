@@ -64,7 +64,7 @@ export default function Credentials() {
     <section id="credentials" className="section" aria-labelledby="credentials-title">
       <div className="container narrow">
         <h2 id="credentials-title">Credentials</h2>
-        <ul className="credentials">
+        <ul className="credentials" role="list">
           {credentials.map((item) => (
             <li key={item.name}>
               <div>

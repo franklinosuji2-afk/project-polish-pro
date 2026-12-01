@@ -81,7 +81,12 @@ export default function Nav() {
             </a>
           ))}
           <a className="btn btn-small" href={site.cvEn} download>Download CV</a>
-          <button className="theme-toggle" type="button" onClick={toggle}>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggle}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
             {theme === "dark" ? "Light theme" : "Dark theme"}
           </button>
         </nav>

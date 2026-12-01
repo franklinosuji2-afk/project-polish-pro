@@ -11,9 +11,12 @@ if (!existsSync(join(root, 'index.html'))) {
   process.exit(1)
 }
 
-const headers = {}
-const headersFile = join(root, '_headers')
-if (existsSync(headersFile)) {
+// Re-read on every request so a rebuild is picked up without restarting the server
+// (the build rewrites _headers with fresh CSP hashes).
+function readHeaders() {
+  const headers = {}
+  const headersFile = join(root, '_headers')
+  if (!existsSync(headersFile)) return headers
   let inBlock = false
   for (const line of readFileSync(headersFile, 'utf8').replace(/^﻿/, '').split(/\r?\n/)) {
     if (line.startsWith('/*')) { inBlock = true; continue }
@@ -22,6 +25,7 @@ if (existsSync(headersFile)) {
       headers[line.slice(0, i).trim()] = line.slice(i + 1).trim()
     } else if (inBlock && line.trim() && !/^\s/.test(line)) break
   }
+  return headers
 }
 
 const types = {
@@ -38,6 +42,6 @@ createServer((req, res) => {
   if (!existsSync(file) && existsSync(file + '.html')) file += '.html'
   const found = existsSync(file) && statSync(file).isFile()
   const target = found ? file : join(root, '404.html')
-  res.writeHead(found ? 200 : 404, { ...headers, 'Content-Type': types[extname(target)] || 'application/octet-stream' })
+  res.writeHead(found ? 200 : 404, { ...readHeaders(), 'Content-Type': types[extname(target)] || 'application/octet-stream' })
   res.end(readFileSync(target))
 }).listen(port, '127.0.0.1', () => console.log(`preview: http://127.0.0.1:${port}/ (headers from dist/_headers applied)`))

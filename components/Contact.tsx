@@ -12,7 +12,7 @@ export default function Contact() {
         <p className="contact-main">
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
-        <ul className="contact-list">
+        <ul className="contact-list" role="list">
           <li><a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
           <li><a href={site.github} target="_blank" rel="noreferrer">GitHub</a></li>
           <li><a href={site.cvEn} download>CV in English</a></li>

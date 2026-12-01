@@ -1,10 +1,11 @@
+import type { ReactNode } from "react"
 import { site } from "./site"
 
-const facts = [
+const facts: { label: string; value: ReactNode }[] = [
   { label: "Based in", value: "Berlin, Germany" },
-  { label: "Work permit", value: "Permanent (Niederlassungserlaubnis), available immediately" },
+  { label: "Work permit", value: <>Permanent (<span lang="de">Niederlassungserlaubnis</span>)</> },
   { label: "Languages", value: "English (native), German (B2)" },
-  { label: "Experience", value: "Almost 4 years professional, plus a 2.5-year apprenticeship and 1 year of work-study" },
+  { label: "Experience", value: "Cloud and DevOps roles since 2021, after a 2.5-year apprenticeship" },
   { label: "Looking for", value: "Cloud, DevOps, Platform and SRE roles in Berlin, the EU or remote" },
 ]
 
@@ -66,7 +67,7 @@ export default function Hero() {
 
         <aside className="start" aria-labelledby="start-title">
           <h2 id="start-title">Three places to start</h2>
-          <ul>
+          <ul role="list">
             {start.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`}>{item.name}</a>

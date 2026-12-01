@@ -72,7 +72,7 @@ export default function Experience() {
             <div className="role-body">
               <h3>{role.title}</h3>
               <p className="company">{role.company}, {role.place}</p>
-              <ul className="plain-list">
+              <ul className="plain-list" role="list">
                 {role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
               </ul>
             </div>
