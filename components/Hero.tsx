@@ -6,7 +6,7 @@ const facts: { label: string; value: ReactNode }[] = [
   { label: "Work permit", value: <>Permanent (<span lang="de">Niederlassungserlaubnis</span>)</> },
   { label: "Languages", value: "English (fluent), German (B2)" },
   { label: "Experience", value: "Cloud and DevOps roles since 2021, after a 2.5-year apprenticeship" },
-  { label: "Looking for", value: "Cloud, DevOps, Platform and SRE roles in Berlin, the EU or remote" },
+  { label: "Looking for", value: "Mid-level DevOps Engineer roles in Berlin, the EU or remote" },
 ]
 
 // Each entry points at a project below and says what to check there.
@@ -33,7 +33,7 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="container hero-grid">
         <div className="hero-main">
-          <p className="hero-name">{site.name}, Cloud &amp; DevOps engineer in Berlin</p>
+          <p className="hero-name">{site.name}, mid-level DevOps engineer in Berlin</p>
           <h1>I make AWS environments reproducible and deployments boring.</h1>
           <div className="hero-copy">
             <p>
