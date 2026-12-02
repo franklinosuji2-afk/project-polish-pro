@@ -1,3 +1,4 @@
+import FloatingFigure from "./FloatingFigure"
 import { site } from "./site"
 
 type Project = {
@@ -159,23 +160,27 @@ const projects: Project[] = [
 
 const webp = (png: string) => png.replace(/\.png$/, ".webp")
 
-function Figure({ href, src, alt, width, height, caption, label }: {
-  href: string; src: string; alt: string; width: number; height: number; caption: string; label: string
+function Figure({ index, href, src, alt, width, height, caption, label }: {
+  index: number; href: string; src: string; alt: string; width: number; height: number; caption: string; label: string
 }) {
   return (
-    <figure className="project-figure">
-      <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
-        <picture>
-          <source srcSet={webp(src)} type="image/webp" />
-          <img src={src} alt={alt} width={width} height={height} decoding="async" />
-        </picture>
-      </a>
-      <figcaption>{caption}</figcaption>
-    </figure>
+    <FloatingFigure index={index}>
+      <figure className="project-figure">
+        <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
+          <picture>
+            <source srcSet={webp(src)} type="image/webp" />
+            <img src={src} alt={alt} width={width} height={height} decoding="async" />
+          </picture>
+        </a>
+        <figcaption>{caption}</figcaption>
+      </figure>
+    </FloatingFigure>
   )
 }
 
 export default function Projects() {
+  let figureIndex = 0
+
   return (
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
@@ -234,6 +239,7 @@ export default function Projects() {
 
             <div className="project-visuals">
               <Figure
+                index={figureIndex++}
                 href={project.image}
                 src={project.image}
                 alt={project.imageAlt}
@@ -245,6 +251,7 @@ export default function Projects() {
               {project.proof?.map((shot) => (
                 <Figure
                   key={shot.image}
+                  index={figureIndex++}
                   href={shot.image}
                   src={shot.image}
                   alt={shot.alt}
