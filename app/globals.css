@@ -39,11 +39,11 @@
     --text-3: light-dark(#5f5f68, #9a9aa2);
     --heading: var(--text-strong);
 
-    /* One red accent, used for links, focus and small labels only. */
-    --accent: light-dark(#b3262b, #e5484d);
-    --accent-2: light-dark(#b3262b, #ff6369);
-    --accent-ink: light-dark(#ffffff, #0a0a0b);
-    --focus: light-dark(#b3262b, #e5484d);
+    /* One blue accent, used for links, focus and small labels only. */
+    --accent: light-dark(#1a5fd6, #4c9aff);
+    --accent-2: light-dark(#1552c4, #7db6ff);
+    --accent-ink: light-dark(#ffffff, #04101f);
+    --focus: light-dark(#1a5fd6, #7db6ff);
 
     /* Headings are plain white (black in light mode): no gradient, no glow. */
     --head-1: light-dark(#09090b, #ffffff);
@@ -57,10 +57,10 @@
     --glass-shadow: light-dark(0 1px 2px rgba(9, 9, 11, 0.06), none);
     --nav-bg: light-dark(#ffffff, #0a0a0b);
 
-    /* Buttons: a slightly darker red so white label text keeps 4.5:1 */
-    --btn-a: light-dark(#b3262b, #c8323a);
-    --btn-b: light-dark(#9f1f24, #c8323a);
-    --btn-ink: #ffffff;
+    /* Buttons: blue fill with dark label text, which reads better than white on this blue. */
+    --btn-a: light-dark(#1a5fd6, #4c9aff);
+    --btn-b: light-dark(#1552c4, #7db6ff);
+    --btn-ink: light-dark(#ffffff, #04101f);
     --btn-glow: transparent;
 
     /* Status stays semantic, tuned for both surfaces. */
@@ -121,7 +121,7 @@
   a:hover { text-decoration-color: currentColor; }
 
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
-  ::selection { background: #c8323a; color: #ffffff; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
 }
 
 /* ---------------------------------------------------------------------------------------------
