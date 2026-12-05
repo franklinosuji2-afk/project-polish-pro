@@ -45,10 +45,10 @@
     --accent-ink: light-dark(#ffffff, #04101f);
     --focus: light-dark(#1a5fd6, #7db6ff);
 
-    /* Headings are plain white (black in light mode): no gradient, no glow. */
-    --head-1: light-dark(#09090b, #ffffff);
-    --head-2: light-dark(#09090b, #ffffff);
-    --head-3: light-dark(#09090b, #ffffff);
+    /* Section headings: one sky-blue accent on every page, tuned per theme. */
+    --head-1: light-dark(#0b4f80, #7dd3fc);
+    --head-2: light-dark(#0369a1, #38bdf8);
+    --head-3: light-dark(#075985, #22d3ee);
     --head-glow: transparent;
 
     /* Panels */
@@ -140,25 +140,45 @@
   .skip-link:focus { left: 12px; }
 
   .section { position: relative; padding-block: clamp(60px, 8vw, 104px); }
-  /* A gradient hairline instead of a flat rule: the sections read as one continuous surface. */
+  /* The divider at the top of each section carries a hint of the heading blue. */
   .section::before {
     content: "";
     position: absolute; inset-inline: 0; top: 0; height: 1px;
-    background: var(--border);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--head-2) 38%, transparent) 20%, color-mix(in srgb, var(--head-2) 38%, transparent) 80%, transparent);
   }
   .section-alt { background: var(--bg-alt); }
-  .section-alt::before { opacity: 0.7; }
+  .section-alt::before { opacity: 0.8; }
 
-  /* Section headings: gradient accent + a soft glow that never touches the text contrast. */
+  /* Section headings carry the brand sky blue, with a short matching underline. */
   .section h2 {
+    position: relative;
     font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.4rem);
     line-height: 1.12;
     font-weight: 600;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
     letter-spacing: -0.018em;
     color: var(--heading);
+    background-image: linear-gradient(92deg, var(--head-1), var(--head-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
     width: fit-content;
     max-width: 100%;
+  }
+  .section h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 56px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--head-1), var(--head-2));
+  }
+  @media (forced-colors: active) {
+    .section h2 { color: CanvasText; background: none; -webkit-text-fill-color: CanvasText; }
+    .section h2::after { background: CanvasText; }
   }
   .section-intro { margin-bottom: clamp(32px, 5vw, 52px); max-width: 62ch; color: var(--text); }
 
@@ -310,7 +330,7 @@
   /* ---- Projects ---- */
   .project h3 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.72rem); font-weight: 600; }
   .project h3 a { color: var(--heading); text-decoration: none; }
-  .project h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .project h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--head-2); }
   .project-lead { margin: 12px 0 4px; max-width: 56ch; color: var(--text-strong); }
   .project h4 {
     margin: 26px 0 6px; font-size: 0.78rem; font-weight: 700;
@@ -474,7 +494,8 @@
     .project-visuals { position: static; }
     .float .project-figure { animation: none !important; transform: none !important; }
     a { text-decoration: none; }
-    .section h2, .start h2, .hero h1 { background: none; color: #000; filter: none; }
+    .section h2, .start h2, .hero h1 { background: none; color: #000; -webkit-text-fill-color: #000; filter: none; }
+    .section h2::after { display: none; }
     .start, .project-figure { background: none; box-shadow: none; border-color: #ccc; }
     .btn, .btn-quiet { background: none; border-color: #000; color: #000; box-shadow: none; }
     .project-figure figcaption { color: #444; }

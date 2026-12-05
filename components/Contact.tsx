@@ -6,7 +6,7 @@ export default function Contact() {
       <div className="container narrow">
         <h2 id="contact-title">Contact</h2>
         <p className="section-intro">
-          I am available immediately for mid-level DevOps Engineer roles in Berlin, across the EU, or remote.
+          Targeting Cloud, DevOps, Platform, SRE, and Infrastructure Automation roles across Germany and the EU.
           Email is the fastest way to reach me.
         </p>
         <p className="contact-main">
