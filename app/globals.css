@@ -258,9 +258,23 @@
   .text-link { font-size: 0.95rem; }
 
   /* ---- Nav pieces ---- */
+  /* The name in the header carries the same blue as the section headings. */
   .nav-brand {
     font-family: var(--font-display); font-size: 1.22rem; font-weight: 600; letter-spacing: -0.01em;
-    text-decoration: none; color: var(--text-strong);
+    text-decoration: none; color: var(--head-2);
+    transition: filter 0.2s var(--ease);
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .nav-brand {
+      background-image: linear-gradient(92deg, var(--head-1), var(--head-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  .nav-brand:hover { filter: brightness(1.18); }
+  @media (forced-colors: active) {
+    .nav-brand { color: LinkText; background: none; -webkit-text-fill-color: LinkText; }
   }
   .nav-links > a:not(.btn) {
     padding-block: 8px; color: var(--text); font-size: 0.92rem; font-weight: 500; text-decoration: none;
